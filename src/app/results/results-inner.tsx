@@ -3,6 +3,7 @@ import { RawPanels } from "@/components/RawPanels";
 import { ReportForm } from "@/components/ReportForm";
 import { RiskBadge } from "@/components/RiskBadge";
 import { SearchForm } from "@/components/SearchForm";
+import { EmptySignalsFallback } from "@/components/EmptySignals";
 import { SignalList } from "@/components/SignalList";
 import { parseLookup } from "@/lib/parse-input";
 import { runScan } from "@/lib/scorer";
@@ -62,7 +63,11 @@ export async function ResultsInner({
           <h2 className="mb-3 font-mono text-[11px] uppercase tracking-widest text-[#6b7280]">
             Triggered signals ({result.reasons.length})
           </h2>
-          <SignalList reasons={result.reasons} />
+          {result.reasons.length > 0 ? (
+            <SignalList reasons={result.reasons} />
+          ) : (
+            <EmptySignalsFallback />
+          )}
         </div>
         <aside className="space-y-4">
           <div className="rounded border border-[#1e242c] bg-[#0f1218] p-4 font-mono text-[11px] text-[#9ca3af]">

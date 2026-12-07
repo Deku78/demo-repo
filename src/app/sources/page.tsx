@@ -66,6 +66,11 @@ export default function SourcesPage() {
         Equities beta: licensed quote feeds (Polygon, IEX) intentionally omitted — wire when commercial
         redistribution is ready.
       </p>
+      <div className="rounded border border-amber-900/40 bg-amber-950/20 p-4 font-mono text-[11px] text-amber-200/90">
+        Local <span className="text-amber-100">npm run dev</span> uses sample enrichment by default
+        (amber SAMPLE DATA banner on results). Production uses live vendors when reachable; set{" "}
+        <span className="text-amber-100">USE_LIVE_ENRICHMENT=1</span> locally to exercise real APIs.
+      </div>
     </div>
   );
 }

@@ -68,6 +68,17 @@ export const DEMO_EQUITY: EquityFeatures = {
   },
 };
 
+const DEMO_EQUITY_NAMES: Record<string, string> = {
+  AAPL: "Apple Inc. (sample pump scenario — not live quotes)",
+  TSLA: "Tesla, Inc. (sample pump scenario — not live quotes)",
+};
+
 export function demoEquityFeatures(ticker: string): EquityFeatures {
-  return { ...DEMO_EQUITY, ticker: ticker.toUpperCase() };
+  const t = ticker.toUpperCase();
+  return {
+    ...DEMO_EQUITY,
+    ticker: t,
+    companyName: DEMO_EQUITY_NAMES[t] ?? `Demo Microcap Holdings (${t})`,
+    allowlisted: false,
+  };
 }

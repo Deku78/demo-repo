@@ -1,3 +1,4 @@
+import { DemoScanLinks } from "@/components/DemoScanLinks";
 import { SearchForm } from "@/components/SearchForm";
 
 export default function HomePage() {
@@ -32,11 +33,10 @@ export default function HomePage() {
       </section>
       <section className="rounded-lg border border-[#1e242c] bg-[#0f1218] p-6">
         <SearchForm />
-        <p className="mt-6 font-mono text-[10px] leading-relaxed text-[#6b7280]">
-          Try{" "}
-          <span className="text-[#9ca3af]">AAPL</span> (equity beta) or paste any{" "}
-          <span className="text-[#9ca3af]">0x…</span> / Solana mint. API keys optional — missing vendors
-          fall back to labeled fixtures.
+        <DemoScanLinks />
+        <p className="mt-4 font-mono text-[10px] leading-relaxed text-[#6b7280]">
+          In <span className="text-[#9ca3af]">npm run dev</span>, scans use labeled sample data by default.
+          Set <span className="text-[#9ca3af]">USE_LIVE_ENRICHMENT=1</span> to call live APIs locally.
         </p>
       </section>
     </div>

@@ -7,6 +7,7 @@ import {
 } from "../clients/dexscreener";
 import { fetchGoPlusSecurity } from "../clients/goplus";
 import { demoCryptoFeatures } from "../fixtures";
+import { shouldUseSampleEnrichment } from "../sample-mode";
 import type { CryptoChain, CryptoFeatures, LookupInput } from "../types";
 
 const CG_PLATFORM: Partial<Record<CryptoChain, string>> = {
@@ -105,7 +106,7 @@ export async function enrichCrypto(
   const address = input.address ?? input.raw;
   const sources: string[] = [];
 
-  if (forceDemo || process.env.USE_DEMO_FIXTURES === "1") {
+  if (shouldUseSampleEnrichment(forceDemo)) {
     return {
       features: demoCryptoFeatures(chain, address),
       demoMode: true,

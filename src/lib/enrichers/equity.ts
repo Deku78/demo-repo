@@ -5,6 +5,7 @@ import {
   searchSecSuspension,
 } from "../clients/edgar";
 import { demoEquityFeatures } from "../fixtures";
+import { shouldUseSampleEnrichment } from "../sample-mode";
 import type { EquityFeatures, LookupInput } from "../types";
 
 function detectShell(submissions: Record<string, unknown> | null): boolean {
@@ -23,7 +24,7 @@ export async function enrichEquity(
   const ticker = (input.ticker ?? input.raw).toUpperCase();
   const sources: string[] = [];
 
-  if (forceDemo || process.env.USE_DEMO_FIXTURES === "1") {
+  if (shouldUseSampleEnrichment(forceDemo)) {
     return {
       features: demoEquityFeatures(ticker),
       demoMode: true,
